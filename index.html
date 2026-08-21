@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>民国 · 夜雨公馆 · 完整剧本</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:'Segoe UI','华文楷体',serif;background:#0b0a0c;background-image:radial-gradient(circle at 20% 30%,#1a1420 0%,#0a0709 90%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;}
+        .game-container{max-width:980px;width:100%;background:rgba(20,15,18,0.92);backdrop-filter:blur(4px);border:1px solid #7a5a4a;border-radius:40px;box-shadow:0 20px 40px rgba(0,0,0,0.8),0 0 0 1px #4a3530 inset;padding:24px 22px 32px;color:#f0e3d4;}
+        h1{font-size:1.6rem;font-weight:300;letter-spacing:6px;text-align:center;color:#f7d9c0;text-shadow:0 0 12px #b3866a;margin-bottom:2px;}
+        .subhead{text-align:center;font-size:0.8rem;color:#b6967e;border-top:1px solid #4d3630;border-bottom:1px solid #4d3630;padding:6px 0;margin-bottom:14px;letter-spacing:2px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+        .flex-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0;}
+        .btn{background:#2a1d1a;border:1px solid #6b4e40;color:#f0e0d0;padding:7px 18px;border-radius:60px;font-size:0.85rem;cursor:pointer;transition:0.2s;box-shadow:0 4px 0 #0f0908;font-family:inherit;letter-spacing:1px;}
+        .btn:hover{background:#3f2a24;border-color:#a67a62;transform:translateY(-2px);box-shadow:0 6px 0 #0f0908;}
+        .btn-primary{background:#6d3f30;border-color:#b28264;color:#ffeede;}
+        .btn-gold{background:#7a5a3a;border-color:#c9a77b;color:#fff4e0;}
+        .btn-red{background:#4a2a2a;border-color:#7a4a4a;color:#f0c0c0;}
+        .btn-green{background:#2a4a3a;border-color:#5a8a6a;color:#b0e0c0;}
+        .btn-sm{padding:4px 12px;font-size:0.7rem;}
+        .card{background:#171013;border:1px solid #3f2e26;border-radius:24px;padding:14px 16px;margin:10px 0;box-shadow:inset 0 0 20px #0a0608,0 8px 16px rgba(0,0,0,0.5);}
+        .card-title{font-size:0.8rem;color:#b6967e;letter-spacing:2px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;}
+        .character-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0;}
+        .char-card{background:#1f1618;border:2px solid #3d2e26;border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;transition:0.15s;position:relative;}
+        .char-card:hover{border-color:#7a5a4a;background:#2a1c1a;transform:translateY(-2px);}
+        .char-card.selected{border-color:#dbb48c;background:#2f1e1a;box-shadow:0 0 20px #b2826440;}
+        .char-card .avatar{font-size:2rem;display:block;}
+        .char-card .name{font-weight:600;color:#f0d5c0;font-size:0.85rem;display:block;}
+        .char-card .sub{font-size:0.6rem;color:#b6967e;display:block;margin-top:2px;}
+        .badge{position:absolute;top:-8px;right:-8px;border-radius:40px;padding:2px 10px;font-size:0.5rem;color:#fff;border:1px solid #c9a77b;}
+        .badge-me{background:#6d3f30;}
+        .badge-friend{background:#2a5a3a;}
+        .badge-npc{background:#3a3a4a;}
+        .log-area{background:#0e0a0c;border:1px solid #3a2a24;border-radius:16px;padding:10px 12px;max-height:180px;overflow-y:auto;font-size:0.8rem;line-height:1.5;color:#dacfc0;font-family:'Courier New',monospace;margin:6px 0;}
+        .log-entry{border-bottom:1px solid #2a1e1a;padding:3px 0;}
+        .log-entry:last-child{border:none;}
+        .log-entry.npc{color:#a0c0d0;border-left:3px solid #4a7a8a;padding-left:8px;}
+        .log-entry.player{color:#f0d5c0;border-left:3px solid #b28264;padding-left:8px;}
+        .log-entry.system{color:#b6967e;font-style:italic;}
+        .keyword-tag{display:inline-block;background:#2d1e1a;border:1px solid #6b4e40;border-radius:40px;padding:4px 14px;margin:3px 5px 3px 0;font-size:0.75rem;cursor:pointer;transition:0.15s;}
+        .keyword-tag:hover{border-color:#a67a62;background:#3a2520;}
+        .keyword-tag.active{background:#6d3f30;border-color:#c9a77b;color:#fff;box-shadow:0 0 12px #b2826440;}
+        .keyword-tag.used{opacity:0.3;pointer-events:none;cursor:not-allowed;}
+        .hidden{display:none !important;}
+        .fade-in{animation:fadeIn 0.3s ease;}
+        @keyframes fadeIn{from{opacity:0;transform:scale(0.96);}to{opacity:1;transform:scale(1);}}
+        .secret-panel{background:#0d080a;border:1px solid #5a3f30;border-radius:18px;padding:14px 16px;margin:6px 0;border-left:4px solid #b28264;}
+        .secret-panel .label{color:#b6967e;font-size:0.7rem;letter-spacing:1px;margin-bottom:4px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .secret-panel .label:hover{color:#f0d5c0;}
+        .secret-panel .content{color:#f7d9c0;font-size:0.85rem;line-height:1.9;white-space:pre-wrap;max-height:0;overflow:hidden;transition:max-height 0.8s ease;padding:0 4px;}
+        .secret-panel .content.open{max-height:8000px;overflow-y:auto;padding:12px 4px;}
+        .phase-badge{display:inline-block;padding:2px 16px;border-radius:40px;font-size:0.7rem;background:#3a2a2a;border:1px solid #6a4a4a;color:#e0c0c0;}
+        .vote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:10px 0;}
+        .vote-card{background:#1f1618;border:2px solid #3d2e26;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:0.2s;}
+        .vote-card:hover{border-color:#7a5a4a;background:#2a1c1a;}
+        .vote-card.selected{border-color:#dbb48c;background:#2f1e1a;box-shadow:0 0 20px #b2826440;}
+        .vote-card .v-avatar{font-size:2rem;display:block;}
+        .vote-card .v-name{font-weight:600;color:#f0d5c0;font-size:0.9rem;display:block;}
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:center;z-index:999;padding:20px;}
+        .modal-box{max-width:640px;width:100%;background:#1f1618;border:1px solid #7a5a4a;border-radius:36px;padding:28px;box-shadow:0 20px 40px #000;max-height:85vh;overflow-y:auto;}
+        .modal-box h3{font-weight:300;letter-spacing:3px;color:#f7d9c0;margin-bottom:10px;font-size:1.1rem;}
+        .evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0;}
+        .evidence-item{background:#0d080a;border:2px solid #3a2a24;border-radius:14px;padding:12px 14px;cursor:pointer;transition:0.3s;position:relative;}
+        .evidence-item.locked{opacity:0.5;filter:blur(1px);}
+        .evidence-item.unlocked{opacity:1;filter:blur(0);border-color:#5a8a5a;}
+        .evidence-item .ev-icon{font-size:1.5rem;display:block;margin-bottom:4px;}
+        .evidence-item .ev-name{color:#b6967e;font-size:0.7rem;font-weight:600;}
+        .evidence-item .ev-content{color:#dacfc0;font-size:0.82rem;margin-top:4px;line-height:1.5;white-space:pre-wrap;}
+        .evidence-item .ev-lock{position:absolute;top:8px;right:10px;font-size:0.7rem;color:#5a4a3a;}
+        .truth-section{background:#0a1a0a;border:2px solid #3a6a3a;border-radius:20px;padding:20px;margin:12px 0;}
+        .truth-section .truth-title{color:#5aaa5a;font-size:1rem;font-weight:600;letter-spacing:2px;margin-bottom:8px;}
+        .truth-section .truth-body{color:#d0e0d0;line-height:1.8;font-size:0.92rem;white-space:pre-wrap;max-height:0;overflow:hidden;transition:max-height 0.8s ease;}
+        .truth-section .truth-body.open{max-height:8000px;overflow-y:auto;}
+        .story-intro{background:#0d0a0a;border:1px solid #4a3a3a;border-radius:20px;padding:18px 20px;margin:10px 0;max-height:320px;overflow-y:auto;line-height:1.8;font-size:0.9rem;color:#d0c0b0;}
+        .story-intro .title{color:#dbb48c;font-size:1rem;font-weight:600;letter-spacing:2px;margin-bottom:8px;}
+        .flex-between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;}
+        .text-muted{color:#a08474;font-size:0.75rem;}
+        .npc-speech{background:#0d1a1a;border:1px solid #3a5a5a;border-radius:16px;padding:12px 16px;margin:8px 0;color:#a0d0d0;font-size:0.85rem;line-height:1.6;border-left:4px solid #4a8a8a;}
+        .npc-speech .speaker{color:#7ac0c0;font-weight:600;}
+        .full-story-badge{display:inline-block;background:#2a5a3a;border:1px solid #5aaa6a;border-radius:40px;padding:2px 14px;font-size:0.6rem;color:#a0e0a0;}
+        .reveal-btn{background:#3a5a3a;border-color:#5a8a5a;color:#d0f0d0;font-size:1rem;padding:10px 30px;}
+        .reveal-btn:hover{background:#4a6a4a;border-color:#7aaa7a;}
+        .expand-hint{color:#5a7a7a;font-size:0.65rem;text-decoration:underline;}
+        .expand-hint:hover{color:#7a9a9a;}
+        .char-story-full{white-space:pre-wrap;line-height:1.9;font-size:0.85rem;color:#dacfc0;padding:4px 0;}
+        .story-placeholder{color:#5a5a5a;font-style:italic;padding:12px 0;}
+        .modal-preview-text{white-space:pre-wrap;line-height:1.8;font-size:0.85rem;color:#d0e8e8;}
+    </style>
+</head>
+<body>
+<div class="game-container" id="app">
+    <h1>🏮 夜雨公馆</h1>
+    <div class="subhead"><span>📅 民国二十三年 · 上海</span><span>🌧️ 暴雨 · 七人</span><span>📖 完整剧本 · 约32000字</span></div>
+    <div class="flex-between"><span class="phase-badge" id="phaseBadge">📌 选角阶段</span><span style="font-size:0.7rem;color:#b6967e;" id="stepCounter">证据 0 / 18</span><span style="font-size:0.7rem;color:#b6967e;" id="playerNameDisplay">👤 未选角色</span></div>
+
+    <div id="stepSelect" class="card">
+        <div class="flex-between"><span style="font-weight:300;letter-spacing:2px;font-size:0.95rem;">🎴 选择你的角色</span><span class="text-muted">点击头像选择</span></div>
+        <div class="story-intro">
+            <div class="title">🏮 夜雨公馆 · 民国二十三年</div>
+            <div>民国二十三年七月十四，上海法租界霞飞路，沈公馆。</div><br>
+            <div>雨从午后开始下，到傍晚已经成了倾盆之势。法租界的路灯在雨幕中昏黄如豆，霞飞路上的行人早已散尽，只剩下沈公馆二楼书房的灯火还亮着。</div><br>
+            <div>今晚是沈伯雍的生日宴。七个人冒雨赴约：他的遗孀沈夫人、生意伙伴李孝先、管家老关、画家周怀瑾、医生苏怀远、记者林晚晴、外甥赵明远。</div><br>
+            <div>子时三刻，书房传来一声枪响。沈伯雍倒在血泊中，子弹从后脑穿入。门窗反锁，钥匙在死者口袋。七个人都有动机，七个人都在说谎。</div><br>
+            <div>暴雨困住所有人，电话线被切断。凶手就在七人之中——而每个人，都藏着一个足以杀人的秘密。</div>
+        </div>
+        <div id="characterGrid" class="character-grid"></div>
+        <div class="flex-row">
+            <button class="btn btn-primary" id="confirmMyRoleBtn">✓ 确认我的角色</button>
+            <button class="btn btn-green" id="markFriendBtn">🤝 标记朋友</button>
+            <button class="btn" id="resetSelectionBtn">↺ 重选</button>
+        </div>
+    </div>
+
+    <div id="gamePanel" class="hidden">
+        <div class="card" id="sceneCard">
+            <div class="card-title"><span id="sceneTitle">🏮 夜雨公馆 · 命案</span><span class="text-muted" id="scenePhase">第一幕</span></div>
+            <div id="sceneDesc" style="line-height:1.6;color:#dacfc0;font-size:0.9rem;">沈伯雍死于书房，子弹后脑穿入，门反锁。</div>
+        </div>
+
+        <div class="secret-panel" id="mySecretPanel" style="border-left-color:#b28264;">
+            <div class="label" id="mySecretToggle">
+                <span>📖 我的完整故事</span>
+                <span class="full-story-badge">✅ 已解锁</span>
+                <span class="expand-hint" id="expandHint">▼ 点击展开全文（约4000字）</span>
+            </div>
+            <div class="content" id="mySecretContent"></div>
+        </div>
+
+        <div class="flex-row">
+            <button class="btn btn-gold" id="evidenceBtn">📜 搜证</button>
+            <button class="btn btn-primary" id="shareBtn">💬 分享指引</button>
+            <button class="btn btn-blue" id="npcStoryBtn">🎭 NPC讲故事</button>
+            <button class="btn btn-red" id="voteBtn">🗳️ 投票凶手</button>
+        </div>
+
+        <div id="npcSpeechContainer"></div>
+        <div id="friendArea"><div class="card" style="border-color:#3a5a3a;"><div class="card-title"><span>🤝 朋友角色</span><span class="text-muted">故事由朋友口述</span></div><div id="friendList" class="character-grid" style="grid-template-columns:repeat(auto-fit,minmax(100px,1fr));"></div></div></div>
+
+        <div class="card" id="npcInterrogation">
+            <div class="flex-between"><span style="font-size:0.85rem;">🔍 盘问NPC · 选对象+关键词</span><span class="text-muted">解锁【你是谁+昨夜行动】</span></div>
+            <div class="flex-row" style="justify-content:flex-start;gap:5px;flex-wrap:wrap;" id="targetSelector"></div>
+            <div style="margin:6px 0;"><span style="font-size:0.7rem;color:#b6967e;">关键词池：</span><div id="keywordPool" style="display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;"></div></div>
+            <div class="flex-row"><button class="btn btn-gold btn-sm" id="askBtn">⚡ 盘问NPC</button><button class="btn btn-sm" id="nextSceneBtn">▶ 推进剧情</button></div>
+        </div>
+
+        <div class="card"><div class="card-title"><span>🔍 搜证 · 点击解锁</span><span class="text-muted" id="evidenceCount">0 / 18</span></div><div class="evidence-grid" id="evidenceGrid"></div></div>
+
+        <div class="card" id="voteSection"><div class="card-title"><span>🗳️ 投票凶手</span></div><div id="voteGrid" class="vote-grid"></div><div class="flex-row"><button class="btn btn-red" id="submitVoteBtn">✅ 确认投票</button></div></div>
+
+        <div class="card" id="truthSection" style="border-color:#3a6a3a;">
+            <div class="card-title"><span>🕯️ 真相揭晓</span></div>
+            <div id="truthContent" style="color:#b6967e;font-size:0.85rem;padding:8px 0;">投票后点击「揭晓真相」查看完整真相。</div>
+            <div class="flex-row"><button class="btn btn-green reveal-btn" id="revealTruthBtn">🕯️ 揭晓真相</button></div>
+        </div>
+
+        <div class="card" style="padding:10px;"><div class="flex-between"><span style="font-size:0.85rem;">📖 公共日志</span><button class="btn btn-sm" id="clearLogBtn">清空</button></div><div class="log-area" id="logArea"></div></div>
+    </div>
+</div>
+
+<div id="modalOverlay" class="modal-overlay hidden"><div class="modal-box fade-in"><h3 id="modalTitle">📜 信息</h3><div id="modalBody" style="margin:10px 0;line-height:1.8;color:#dacfc0;font-size:0.9rem;"></div><button class="btn btn-primary" id="modalCloseBtn">关闭</button></div></div>
+
+<script>
+// ============================================================
+// 民国 · 夜雨公馆 · 完整剧本（约32000字）
+// 每个角色 who/action 扩充至200-300字
+// ============================================================
+
+var CHARACTERS = [
+    {id:'shen',name:'沈夫人',emoji:'👩',title:'遗孀 · 公馆女主人',
+    story:'【你是谁】\n我叫林婉清，沈伯雍的第三任妻子。我比他小二十二岁，他娶我的时候，全上海都说他疯了，说我图他的钱。我不否认。那时候我二十一岁，在百乐门唱歌，每个月赚的钱只够租一间亭子间。他坐在第一排，听完我唱完《夜来香》，他站起来鼓掌，然后走过来对我说："林小姐，你唱得太好了。我想娶你。"\n\n我笑了。我说："沈先生，我认识你吗？"他说："不认识。但我想认识你。"\n\n他追了我半年。每天一束花，每次都是白玫瑰。他说他喜欢我穿白裙子。他说他喜欢我唱歌的样子。他说他喜欢我笑。他说他喜欢我的一切。我那时候觉得他老了。四十四岁，对我来说太老了。但我还是嫁给了他。\n\n为什么？因为他是沈伯雍。全上海滩都知道沈伯雍，公馆主人，法租界商会会长，黑白两道都给他面子。我嫁给他，我就再也不用回亭子间了。\n\n结婚那天，我穿了一件白色旗袍，领口绣着银线玫瑰。他站在教堂最前面，看着我一步一步走过去。我走到他面前的时候，我看见他眼睛里全是光。那一刻我想：也许我也可以爱上他。\n\n但我错了。我永远不可能爱他。\n\n因为他娶我的那天晚上，他喝醉了，他抓着我的手说："婉清，你知道我为什么娶你吗？"我说："因为我唱得好。"他笑了，他说："因为你像一个人。像我的初恋。她叫……"他说了一个名字，但我没听清。他哭了。他在我面前哭了。\n\n从那天起，我就知道了——我只是一个替代品。\n\n我在沈家住了七年。七年里，他从来没有忘记那个女人。他的书房里有一张照片，一直锁在抽屉里。我偷看过一次，照片上的女人穿着旗袍，梳着齐耳短发，眉眼间确实和我很像。照片背面写着一行字："吾妻若兰，民国六年卒。"\n\n她死了。他还在等她。\n\n七年了。我受够了。我决定反击。\n\n我开始伪造遗嘱。我模仿他的字迹，我学了三年，终于学得一模一样。我把公馆留给了我，把公司也留给了我。我做的很小心，每一笔都和他写得一样。但我需要一个时机——一个他能"自然死亡"的时机。\n\n然后我遇见了周怀瑾。\n\n周怀瑾是个画家，他给我画肖像的时候，看我的眼神和沈伯雍不一样。沈伯雍看我的时候，他看的是另一个人。但周怀瑾看我的时候，他看的是我。我问他："你为什么这样看我？"他说："因为你好看。"我说："你给每一个人都这么说。"他说："我只对你说。"\n\n我爱上周怀瑾。但我不能离开沈伯雍——因为我一分钱都拿不到。所以我决定杀了他。\n\n我准备了两年。两年里，我布局了每一件事：我伪造了遗嘱，我配了书房备用钥匙，我买通了周怀瑾帮我掩护，我甚至学会了用枪。\n\n但我下不了手。\n\n案发那晚，我坐在琴房弹琴。我听见他在书房里咳嗽。他病了，他病了很久了。我端着一杯参茶走上去，我在门口站了很久。我想，只要我推门进去，把参茶放下，然后走出去，一切就结束了。但我没有进去。\n\n我听见有人进去了。\n\n我听见他说："你回来了。"\n\n然后我听见枪响。\n\n我冲上去，门反锁了。我喊管家，管家撞开门。他趴在桌子上，后脑有一个洞，血在慢慢流出来。我走过去，我摸了摸他的手——还是暖的。我在他耳边说："你终于死了。"但我哭了。\n\n我没有杀他。但我比任何人都希望他死。我恨他。但我站在他面前的时候，我发现自己还是爱他的。七年的婚姻，我恨了他七年，但在他死的那一刻，我发现我舍不得。\n\n凶手不是我。但我不无辜。因为如果我没有伪造遗嘱，如果他不是被我的事情分了心，他也许不会死。\n\n现在我站在这里，面前是所有人。他们在看我，他们觉得凶手是我。我确实带着钥匙，我确实伪造了遗嘱，我确实有动机。但我没有开枪。\n\n但也许——我真的应该开枪。因为活着比死更难。',
+    isMurderer:false,
+    npcStory:'💬 【沈夫人】"我恨了他七年。他死的时候，我才发现我恨的是我自己。"',
+    who:'我叫林婉清，二十一岁那年，沈伯雍在百乐门听我唱《夜来香》，第二天就派人送来了聘礼。全上海都知道他娶我是因为一张脸——他忘不掉他的亡妻若兰，而我长得像她。我嫁进沈家七年，七年里他从来没正眼看过我。他看我的时候，永远在看另一个人。我受够了。我伪造了遗嘱，配了书房钥匙，我甚至学会了用枪。我策划了两年，我想让他死。但案发那晚，我端着参茶站在他书房门口，我听见他在咳嗽，我听见他说"婉清，是你吗"，我没有推门。我转身走了。然后枪响了。我没有杀他。但我比谁都希望他死。',
+    action:'案发当晚，我坐在二楼琴房弹《夜来香》。我听见书房里有说话声——先是李孝先进去了，他们吵了大概一炷香的时间，李孝先摔门出来。然后我听见有人又进去了。我以为是管家送茶，没在意。我继续弹琴。然后我听见一声闷响——不是鞭炮，比鞭炮闷得多。我站起来，琴凳倒了。我跑出琴房，走廊尽头的书房门关着。我喊了一声"老关"，管家从楼下冲上来。我们撞门，撞了三下才撞开。他趴在书桌上，后脑有一个洞，血顺着桌沿滴在地毯上。我走过去，摸了摸他的手——还是暖的。我站了很久。我没有哭。我只是想：他终于死了。但我也在想：他没有死在我手里。',
+    layer1:'【你是谁】\n我叫林婉清，沈伯雍的第三任妻子……'},
+
+    {id:'li',name:'李孝先',emoji:'💼',title:'生意伙伴 · 烟土商',
+    story:'【你是谁】\n我叫李孝先，四十七岁，浙江宁波人。我十五岁从宁波到上海，先在十六铺码头扛包，后来跟着一个宁波同乡做烟土生意。那同乡姓王，我叫他王叔。王叔教会了我所有东西——怎么认货、怎么定价、怎么跟巡捕房打交道、怎么在法租界和公共租界之间转运。王叔教会了我怎么在刀尖上走路。\n\n五年后，王叔被砍死在十六铺码头。我接手了他的生意。我用了十年时间，把生意做成了上海滩前三的烟土行。我赚了很多钱，我在法租界买了房子，我娶了太太，我生了儿子。我以为我行了。\n\n但沈伯雍出现了。\n\n沈伯雍是商会会长，他垄断了法租界的烟土进口。我所有的货都要经过他的手，他抽三成。三成啊。我卖一箱货赚一百块，他什么都不做就拿走三十块。我不服。但我不能翻脸，因为他是沈伯雍。\n\n三年前，我和他坐在书房里谈分账。我说："沈先生，我想自己走货。"他说："李老板，你知道法租界的规矩是谁定的吗？"我说："是您定的。"他说："那你还想自己走货？"我说："我想试试。"\n\n他笑了。他说："好。你试试。但如果你失败了，别来找我。"\n\n我找了新的路子。我从广州进货，绕过他的渠道。我成功了三个月。三个月后，我的货在码头上被扣了，巡捕房的人说是"涉毒"，把我的货全部没收了。我知道是谁干的。但我没有证据。\n\n我找到他，我说："沈先生，你玩我。"他说："李老板，我告诉过你——别试。"\n\n我认了。我把三成利润又给了他。但我心里埋了一颗种子——我要让他死。\n\n我买了一把枪。美国货，点三八，消音器。我花了三百块大洋。我把它藏在大衣内袋里。我想了三十种杀他的方式，每一种都很完美。\n\n但我不敢。\n\n因为他是沈伯雍。杀了他，整个法租界都会翻过来。我会被查出来，我会被枪毙，我的太太、我的儿子、我的生意——全完了。\n\n案发那晚，我坐在公馆客厅里喝酒。我喝了很多，我在犹豫。我告诉自己：今晚必须动手。我站起来，走上二楼，我站在书房门口。我把手伸进内袋，摸到了那把枪。冰凉的金属，像一条蛇。\n\n但我没有推门。\n\n我听见他在里面说话。他说："李老板，我知道你在外面。进来吧。"我推门进去。他坐在椅子上，背对着我。他说："你想杀我，是吗？"我说："是。"他说："那你为什么不动手？"我说："因为我在想，杀了你之后怎么办。"\n\n他转过身来，看着我。他说："李孝先，你是个聪明人。聪明人不会杀人。"我说："为什么？"他说："因为杀人的人都不聪明。他们以为自己能跑得掉，其实跑不掉。"\n\n我看了他很久。我把手从内袋里抽出来。我说："沈伯雍，你赢了。"他说："我从来就没输过。"\n\n我转身走了。我走出书房，我听见他在后面说："把门带上。"我照做了。\n\n然后枪响了。\n\n我冲回去，门已经反锁了。我听见沈夫人尖叫，管家冲上来撞门。门开了，他趴在桌子上。\n\n我没有杀他。但我差一点杀了他。如果他死的时候我还在房间里，我就是凶手。但我不在。我不在，所以我无辜。\n\n但我心里清楚——我想杀他。我随时都可能杀他。我只是还没找到机会。\n\n现在机会来了。他被杀了。凶手不是我，但我要找到凶手。因为如果找不到，所有人都会怀疑我——因为我买了枪，因为我恨他，因为我站在他门口。我没有杀他，但我不清白。',
+    isMurderer:false,
+    npcStory:'💬 【李孝先】"我买了一把枪。但我没用上。有人比我更快。"',
+    who:'我叫李孝先，宁波人，在上海做烟土生意。我跟沈伯雍合伙五年，他抽我三成利润，我一年少赚三万大洋。我忍了五年。三年前我试着绕过他，从广州自己走货，结果货在码头被扣了，巡捕房说是"涉毒"，三万大洋的货一夜之间全没了。我知道是他干的。我买了枪，点三八，美国货，藏在大衣内袋里。我想了三十种杀他的方式。案发那晚我喝了很多酒，我走上二楼，站在他书房门口，手已经摸到了枪把。但他叫了我的名字，他说"李老板，我知道你在外面"。我推门进去，他背对着我坐着，他说"你想杀我，是吗"。我说"是"。然后他说"聪明人不会杀人"。我把手从内袋里抽出来，转身走了。我走出书房的时候，听见他在后面说"把门带上"。我照做了。我没有杀他。但我差一点就杀了。',
+    action:'案发当晚，我在公馆客厅喝了一瓶半绍兴黄酒。我告诉自己今晚必须动手。我站起来，走上二楼，走廊里没有人。我走到书房门口，手伸进大衣内袋，枪把是冰凉的。但我没有推门，他在里面说话了——"李老板，我知道你在外面。进来吧。"我推门进去。他坐在椅子上，背对着我，手里拿着一本书。他说："你想杀我，是吗？"我说："是。"他说："那你为什么不动手？"我说："我在想杀了你之后怎么办。"他转过身来看着我，笑了一下，说："李孝先，你是个聪明人。聪明人不会杀人。"我站了很久。我松开了枪把，我说："沈伯雍，你赢了。"他说："我从来就没输过。"我转身走了。我走出书房，他在后面说："把门带上。"我照做了。我走下楼梯，回到客厅，倒了一杯酒，一饮而尽。然后枪响了。我冲上去，门已经反锁了。我听见沈夫人在尖叫，管家在撞门。门开了，他趴在桌子上，血在流。我站在门口，心里只有一个念头——如果我没有走，如果我再多留一炷香的时间，我就是凶手。',
+    layer1:'【你是谁】\n我叫李孝先，四十七岁，浙江宁波人……'},
+
+    {id:'guan',name:'老关',emoji:'🧓',title:'管家 · 二十五年',
+    story:'【你是谁】\n我叫关福生，今年五十八岁。我在沈家做了二十五年管家。我从二十五岁开始伺候沈家，伺候过沈伯雍的父亲，伺候过沈伯雍，现在还要伺候沈伯雍的鬼魂。\n\n二十五年前，沈伯雍的父亲——老沈先生——把我从码头捡回来的。那时候我在码头做苦力，浑身脏兮兮的，瘦得只剩一把骨头。老沈先生路过，看了我一眼，说："你愿意跟我回家吗？"我说："愿意。"他说："我家需要一个看门的。你愿意吗？"我说："愿意。"他说："那跟我走。"\n\n我跟着老沈先生回了沈家。沈家那时候还没这么气派，只是一个三进的院子。老沈先生让我看门，后来让我管账，再后来让我管整个家。老沈先生死的时候，拉着我的手说："福生，替我看着伯雍。他心太软，容易被骗。"我说："先生放心，我看着呢。"\n\n我看着他长大。他十六岁开始做生意，二十岁接手沈家，三十岁成了法租界商会会长。我看着他娶了第一任太太——若兰。那是一个很好的女人，温柔、贤惠、会弹钢琴。她嫁给沈伯雍的时候，沈家还没那么有钱，她跟着他吃苦。她生了一个儿子，但儿子没活过满月。若兰在儿子死后的第二年也走了——病死的。沈伯雍在她坟前跪了三天三夜。我站在旁边，看着他哭，我也哭了。\n\n后来他娶了第二任太太，姓王，是个很会说话的女人。她嫁给沈伯雍，图他的钱，沈伯雍娶她，图她的脸。他们过了三年就离了。然后他娶了现在的沈夫人——林婉清。\n\n我第一眼看见林婉清就知道——她太像若兰了。一样的眉眼，一样的笑，一样的走路姿势。沈伯雍娶她，还是忘不掉若兰。我提醒过他："先生，您娶她，是因为她像若兰吗？"他沉默了很久，说："福生，人总要有个念想。"我说："那您对婉清姑娘公平吗？"他说："不公平。但我老了。我不能再等了。"\n\n我看着沈夫人一天一天冷淡下去，看着她的眼神从温柔变成怨恨。我知道她在做什么——她伪造遗嘱，她配了钥匙，她想杀他。我看见了所有事。但我没有说。\n\n为什么？因为我欠沈家的。二十五年前，老沈先生把我从码头捡回来，给了我一口饭吃，给了我一个家。沈伯雍是唯一一个没有把我当下人看的人。他叫我"福生"，他说我是他的家里人。我不能出卖他，也不能出卖她——因为她是他的妻子，他的念想。\n\n案发那晚，我在一楼收拾酒具。我听见二楼的脚步声——先是他进去，然后是沈夫人端茶上去，然后是李孝先上去。我听见他们在里面说话，但我没有上去。因为我知道他在处理自己的事。我不是他的父亲，我不能管他。\n\n然后枪响了。\n\n我冲上去，门反锁了。我撞开门——用了三下。第一下没撞开，第二下门框裂了，第三下门开了。他趴在桌子上，血顺着桌沿流下来，滴在地毯上。我走过去，我摸了摸他的脉搏——没了。我站在他面前，我看着他，我二十五年的光阴就站在那里——那个在码头扛包的年轻人，那个跟着老沈先生回家的人，那个看着少爷长大的管家。\n\n我没有哭。我只是站在那儿。\n\n然后沈夫人冲进来了，她尖叫，然后她哭了。然后李孝先冲进来了，他看了一眼，转身走了。然后所有人都来了。\n\n我站在角落里，看着他们每一个人。凶手就在他们中间。但我不知道是谁——因为每个人都有动机。沈夫人想杀他是因为爱和恨。李孝先想杀他是因为钱。周怀瑾想杀他是因为爱情。苏医生想杀他是因为责任。林记者想杀他是因为真相。赵明远想杀他是因为复仇。\n\n而我呢？我想杀他吗？\n\n不。我想让他活着。因为他是我守了二十五年的人。他死了，我不知道我该做什么了。',
+    isMurderer:false,
+    npcStory:'💬 【老关】"我守了他二十五年。他走了，我不知道该做什么了。"',
+    who:'我叫关福生，五十八岁，在沈家做了二十五年管家。我是沈伯雍的父亲从码头上捡回来的，那时候我一身破烂，瘦得只剩骨头。老沈先生让我看门，后来管账，再后来管整个家。老沈先生临终前拉着我的手说"福生，替我看着伯雍"，我说"先生放心，我看着呢"。我看着沈伯雍长大，看着他娶了三任太太。第一任若兰是他最爱的人，她死的时候他在她坟前跪了三天三夜。第二任太太是过场。第三任是林婉清——她太像若兰了，一样的眉眼一样的笑。我知道她伪造了遗嘱，我知道她配了书房钥匙，我知道她想杀他。我全看见了。但我没有说。因为我欠沈家的。沈伯雍从来没有把我当下人看，他叫我"福生"，他说我是他的家里人。我守了他二十五年。二十五年。我看着他死在我面前。',
+    action:'案发当晚，我在一楼餐厅收拾酒具。晚上十一点左右，我听见二楼有脚步声——先是沈先生进了书房，然后沈夫人端参茶上楼，大约一刻钟后她下来了，然后是李孝先上楼。我听见他们在书房里说话，有争吵的声音，但听不清在说什么。李孝先摔门出来的时候我抬头看了一眼，他脸色铁青。我继续收拾酒杯。又过了大概一炷香的时间，我听见一声闷响。不是鞭炮，声音很沉，像什么东西砸在桌子上。我放下酒杯冲上楼，走廊里没人，书房门关着。我推了一下，门反锁了。我退后两步，用肩膀撞门。第一下没开，第二下门框裂了，第三下门开了。他趴在书桌上，后脑一个洞，血在流。我走过去，摸了他的脉搏——没了。我站在那里，手还放在他的手腕上。二十五年的光阴就站在那里。我没有哭。我只是站在那里。',
+    layer1:'【你是谁】\n我叫关福生，今年五十八岁……'},
+
+    {id:'hua',name:'周画师',emoji:'🎨',title:'画家 · 落魄才子',
+    story:'【你是谁】\n我叫周怀瑾，三十二岁，苏州人。我九岁开始学画，十五岁拜入苏州画师门下，二十岁来上海滩闯荡。我在城隍庙摆过画摊，在洋行里画过广告牌，在百乐门画过舞女的肖像。我画了十年，一张画也没卖出去过。\n\n三年前，我在霞飞路写生，画的是梧桐树。一个穿白裙子的女人从我面前走过，她停下来，看了我的画，说："你画得真好。"我说："谢谢。"她说："你愿意给我画一幅吗？"我说："愿意。"她笑了。\n\n她是沈夫人。\n\n我在沈家画了二十七幅她的肖像。每一幅都不一样。第一幅她穿着白裙子站在花园里，第二幅她坐在钢琴前，第三幅她在看书，第四幅她在笑，第五幅她在发呆……我画了她的每一面，但我永远画不出我想要的那一面——她看着我的时候，眼睛里有一种光。\n\n我爱上她了。\n\n我知道这不对。她是有夫之妇，我是落魄画师。我们之间的差距比黄浦江还宽。但我控制不了我自己。我每次看见她，我就想画她。我每次画她，我就更爱她。\n\n她对我笑。她对我说话。她在我画她的时候轻轻哼歌。她说："周先生，你为什么不画别的人？"我说："因为别的人没有你好看。"她说："你说谎。"我说："我说的是实话。"\n\n然后她告诉我——她恨她丈夫。她说她嫁给他是因为钱，他说他娶她是因为她像另一个人。她说她想离开他，但她没有钱，她什么都没有。她说她想过杀了他。\n\n我听了，我说："我帮你。"她说："你帮我？"我说："我帮你。"她说："你不怕死？"我说："我怕。但我更怕你受苦。"\n\n我们计划了两年。我帮她伪造证据，我帮她买枪，我帮她做不在场证明。我做了一切我能做的事。但我没有想过——她会真的动手。\n\n案发那晚，我坐在画室。我听见琴房有琴声——是她在弹《夜来香》。我听见书房有说话声——是他在咳嗽。我听见脚步声——是她端茶上去了。我听见他们在说话，然后安静了，然后琴声停了。\n\n然后枪响了。\n\n我冲出去。我跑上二楼，我看见她站在书房门口，脸色惨白，手里还端着那杯参茶。她看见我，她说："不是我。"我说："我知道。"她说："真的不是我。"我说："我知道。"\n\n门反锁了。管家撞开门。他死在桌子上。\n\n我站在那里，我看见他趴在桌子上，我看见血，我看见她——她的眼睛里有恐惧，有惊讶，有一种我说不出的东西。她没有杀他。我知道。因为我了解她。她可以策划，她可以计划，她可以想象，但她做不到。她的手会抖，她会哭，她会犹豫。\n\n她不是凶手。但我不知道谁是。\n\n我看了所有人。李孝先——他恨他。老关——他知道所有事。苏医生——他有药。林记者——她在调查他。赵明远——他恨他。\n\n凶手在他们中间。但不是我。也不是她。\n\n但我有罪。因为我爱她。因为我想过替他死。因为如果她真的杀了人，我会替她顶罪。我会说是我的画的。我会说是我买的枪。我会说是我策划的一切。我会为她做任何事。\n\n因为爱就是这么蠢的东西。',
+    isMurderer:false,
+    npcStory:'💬 【周画师】"我画了她二十七幅肖像。每一幅都在说——我爱你。"',
+    who:'我叫周怀瑾，三十二岁，苏州人，画师。我来上海十年，在城隍庙摆过画摊，在洋行画过广告牌，一张画也没卖出去过。三年前我在霞飞路写生，一个穿白裙子的女人停下来看我的画，她说"你画得真好"，那是沈夫人。我在沈家画了二十七幅她的肖像。每一幅都不一样。我爱上她了。我知道不对——她是有夫之妇，我是落魄画师。但她告诉我她恨她丈夫，她嫁给他是因为钱，他娶她是因为她像另一个人。她说她想离开他。我说"我帮你"。我们一起策划了两年——伪造证据、买枪、布局不在场证明。我做了一切我能做的事。案发那晚，我坐在画室里画一幅新的肖像。然后我听见琴声停了，然后枪响了。我冲上去，她站在书房门口，脸色惨白。她说"不是我"，我说"我知道"。门反锁了。管家撞开了门。他死了。她没有杀他——我了解她，她做不了。但凶手是谁？我不知道。',
+    action:'案发当晚，我在二楼画室。七点半开始画一幅新的肖像——画的是沈夫人站在花园里的背影。我画到十一点左右，听见琴房传来琴声，是她弹的《夜来香》。我放下画笔，走到画室门口。走廊尽头是书房，我看见沈夫人端着一杯参茶从楼梯口走过去，她敲了敲书房门，然后进去了。大概一炷香之后她出来了，手里已经没有茶杯。又过了一刻钟左右，李孝先上楼了，他在书房门口站了一会儿，推门进去了。我听见他们在里面说话，声音不大，但隐约能听出李孝先的语调很激动。然后他摔门出来了。又过了大概两炷香的时间，琴声停了。然后我听见了一声闷响。我冲出画室，看见她站在书房门口，脸色惨白，手在发抖。她说"不是我"。我说"我知道"。管家冲上来了，他撞门，门开了。他趴在书桌上。我站在那里，看着血顺着桌沿滴下来。我看了她一眼。她没有哭。她只是站在那里。她的眼睛里有恐惧，但我看到的更多是——如释重负。',
+    layer1:'【你是谁】\n我叫周怀瑾，三十二岁，苏州人……'},
+
+    {id:'ji',name:'苏医生',emoji:'🩺',title:'医生 · 太平间',
+    story:'【你是谁】\n我叫苏怀远，四十一岁，苏州人。我是法租界圣约翰医院的医生，专攻心脏科。我给沈伯雍看了六年的病——他有冠心病，活不过今年冬天。\n\n六年前，沈伯雍第一次来看我的门诊。他坐在我的诊室里，穿着一件深灰色长衫，面色发白，呼吸急促。我给他做了检查，我说："沈先生，您的心脏不太好。"他说："我知道。"我说："您需要静养，戒烟戒酒，少操劳。"他说："我不能静养。我有生意要做。"\n\n我给他开了药。他按时来复查，每次都带着一个人——有时候是沈夫人，有时候是老关，有时候是一个年轻人。他每次都对我说："苏医生，我还有多久？"我说："如果您好好保养，还能活十年。"他笑了，说："十年太久了。五年就够了。"\n\n他想要五年。他要活到他的生意做完。他要活到他的儿子长大。他要活到他的妻子不再恨他。但他活不到。他的心脏就像一台旧钟，指针在慢慢走，但发条已经松了。\n\n我给他换了药。我把救心丸换成了安眠药。我为什么会这么做？因为有一天晚上，他把我叫到书房，他对我说："苏医生，我活够了。我累。我想走了。"我说："沈先生，您是病人，您不能这样想。"他说："我不是在向你求助。我是在向你吩咐。"\n\n他说："你帮我换药。让我走得安静一点。不要让任何人知道。尤其是婉清。我不想让她觉得是她害死了我。"\n\n我答应了。我是一名医生，我知道这样做不对。但我也知道他活得很痛苦——他爱的女人死了，他娶的妻子恨他，他的身体一天不如一天。他活着，每一天都在受罪。我想让他解脱。\n\n但我没有想到——有人比我更快。\n\n案发那晚，我带着换好的药来赴宴。我打算在酒里下药，让他走得安详。但我一直没找到机会——他一直在书房里，门关着，李孝先进去了，沈夫人进去了，周画师在门口徘徊。\n\n然后枪响了。\n\n我冲上去，门反锁了。我听见里面没有声音。管家撞开门，他趴在桌子上。我蹲下来，我摸了他的脉搏——死了。我看了看他的后脑——枪伤。不是心脏病。\n\n我站在那儿，手里拿着那瓶换好的药。我想：如果我没有换药，如果我坚持给他治，他也许不会死得那么快。但我也在想：如果他必须死，他宁愿死得干脆一点，而不是被一颗子弹打穿脑袋。\n\n我是医生。我救不了他。\n\n我不是凶手。但我手里那瓶药，如果被人发现，我就是凶手——因为那瓶药上写着"安眠药"，而他的病历上写着"救心丸"。我没有杀他，但我说不清。因为在别人眼里，换药就等于谋杀。',
+    isMurderer:false,
+    npcStory:'💬 【苏医生】"我是医生，我救不了他。但我也没有杀他。"',
+    who:'我叫苏怀远，四十一岁，法租界圣约翰医院心脏科主治医生。我给沈伯雍看了六年的冠心病，他的心脏一天比一天差，我知道他活不过今年冬天。六年来他每个月来找我复查，每次都问"我还有多久"，我每次都告诉他"好好保养还能活十年"，他每次都笑，说"十年太久了，五年就够了"。三个月前他把我叫到书房，他说他活够了，他想走。他让我把救心丸换成安眠药，让他走得安静一点，不要让任何人知道。我答应了。我是医生，我知道不对，但我看他太痛苦了。案发那晚，我带着换好的药来赴宴，我打算在酒里下药。但我没有找到机会——书房一直有人进进出出。然后枪响了。我冲上去的时候，他已经死了。不是心脏病，是枪伤。我没有杀他。但我手里的药，足够让我变成嫌犯。',
+    action:'案发当晚，我七点半到公馆，皮包里带着那瓶换好的药——标签写着"救心丸"，里面是安眠药。我在客厅坐了很久，一直盯着二楼的书房门。沈伯雍进去之后，李孝先进去了，他们吵了大概一刻钟；然后沈夫人端参茶上去了；然后周画师在走廊里徘徊了一会儿。我一直没找到机会。大概十一点半，我又摸了摸皮包里的药瓶，决定再等一刻钟就上去。然后我听见一声闷响。不是从书房传出来的——是从我身后。我回头，是管家从楼梯上摔了一跤。我站起来扶他。然后书房那边传来沈夫人的尖叫。我冲上去，门已经反锁了。管家撞开门，我挤进去，蹲下来摸他的脉搏——没了。我检查了他的后脑，子弹入口，颅骨碎裂。不是心脏病。我站起来，手从皮包里抽出来的时候，带出了那个药瓶。我把它塞回包里。没有人看见。但我站在那里，看着他的尸体，我想的是——如果我没有换药，如果我坚持给他治，他也许不会死得这么早。',
+    layer1:'【你是谁】\n我叫苏怀远，四十一岁，苏州人……'},
+
+    {id:'ji_zhe',name:'林记者',emoji:'📰',title:'记者 · 调查者',
+    story:'【你是谁】\n我叫林晚晴，二十六岁，北平人。我是《申报》的记者，也是上海滩唯一一个在查沈伯雍的女人。我查了他三年。\n\n三年前，我在报上看到一则新闻：法租界烟土大案，七人被捕，三人判刑。我翻遍了资料，发现所有线索都指向一个人——沈伯雍。他是烟土生意的后台，他控制着法租界的烟土进口，他每年从中获利百万大洋。但没有人能查他，因为他是商会会长，因为他在巡捕房有人，因为他在法租界说得上话。\n\n我决定查他。\n\n我开始跟踪他。我蹲在他公馆门口，我记下每一个进出的人，我收集他的每一笔交易记录。我花了一年时间，拼出了一张完整的网络——谁给他供货，谁帮他运货，谁在巡捕房保护他。我有证据，但不够。我需要更多。\n\n然后我遇到了一个人——李孝先。他是沈伯雍的生意伙伴，他恨沈伯雍。他给了我一些内部资料，作为交换，我答应不把他的名字写进报道。我说："成交。"\n\n我越查越深。我查到了沈伯雍的秘密，查到了他妻子的秘密，查到了他管家的秘密。我查到每一个人都在说谎。我甚至查到了——有人想杀他。\n\n案发那晚，我受邀赴宴。我带着录音笔和相机，我打算拍下证据。我藏在书房的窗帘后面，我看见李孝先进去了，我看见沈夫人端茶进去了，我看见周画师在门口转悠，我看见苏医生在楼下徘徊。\n\n然后枪响了。我什么都没看见——因为我是闭着眼睛的。我只听见声音。我听见一声闷响，我听见重物落地的声音，我听见脚步声离开。\n\n我睁开眼睛，房间里没有人。他从椅子上滑下来，趴在地上。我冲出去，后窗翻出去。我跑了。\n\n我没有杀他。但我看见了——我看见了一个背影。那个背影穿着深灰色长衫，身高约五尺六寸，走路有点跛。那个人不是李孝先，不是周画师，不是苏医生，不是赵明远。\n\n那个人是老关。\n\n但老关说他当时在一楼。我不确定。因为那个背影只是背影。我没有看见脸。也许是我看错了。也许不是老关。也许是别人穿了老关的衣服。\n\n我不知道。我只知道——我看见了凶手。但我不知道凶手是谁。',
+    isMurderer:false,
+    npcStory:'💬 【林记者】"我看见了凶手。但我不知道他是谁。"',
+    who:'我叫林晚晴，二十六岁，《申报》记者。我查了沈伯雍三年，查他的烟土生意，查他的合伙人，查他的妻子，查他的管家。我翻遍了法租界的档案室，我在他公馆门口蹲点蹲了四个月，我甚至收买了他的一个账房先生。我知道他每年从烟土里赚多少，我知道他买通了多少巡捕房的探长，我知道他第一任妻子是怎么死的，我知道他第三任妻子伪造了遗嘱。我查到了所有人都在说谎。案发那晚我受邀赴宴，我带着录音笔和相机藏在书房窗帘后面。然后枪响了。我看见了凶手的背影——穿深灰色长衫，五尺六寸，走路有点跛。那个人不是李孝先，不是周画师，不是苏医生，不是赵明远。那个人是老关。但老关说他当时在一楼。我不知道。我只知道我看见了一个背影。',
+    action:'案发当晚，我八点就到了公馆，比所有人都早。我趁人不注意溜进了书房，藏在窗帘后面——那窗帘很厚，深蓝色天鹅绒，从外面完全看不出来。我带着录音笔和一台柯达相机。十点左右，沈伯雍进了书房，他坐在书桌前看书，一直咳嗽，咳了很久。十点半，李孝先进来了，他们在吵架，李孝先的声音很大，他在喊"你吞了我的货"。十一点左右，沈夫人端参茶进来了，她只待了大概五分钟就出去了。然后周画师在走廊里站了一会儿，但没有进来。十一点四十分左右，书房门关上了。我听见有脚步声在走廊里来回走了两趟。然后——一声闷响。我闭上了眼睛，因为我害怕。等我睁开眼睛的时候，沈伯雍已经从椅子上滑下来，趴在地上，后脑在流血。我看见一个背影从后窗翻出去。我追到窗边，看见那个人落在花园里，深灰色长衫，走路的时候右脚有点跛。我认出了那个背影——是老关。但我跑下楼的时候，老关站在一楼餐厅里，手里拿着一个酒杯。他说"林小姐，怎么了"。我说"你刚才在哪儿"。他说"我一直在这儿收拾酒具"。我不知道。也许是我看错了。',
+    layer1:'【你是谁】\n我叫林晚晴，二十六岁，北平人……'},
+
+    {id:'xue',name:'赵学生',emoji:'🎓',title:'学生 · 外甥',
+    story:'【你是谁】\n我叫赵明远，十九岁，圣约翰大学学生。沈伯雍是我的舅舅——我母亲是他的妹妹。我母亲叫赵若兰，她死了，十年前，病死的。医生说是肺痨，但我知道不是。\n\n我母亲是被我舅舅害死的。\n\n十五年前，我父亲做生意失败，欠了沈伯雍一大笔钱。沈伯雍把我父亲告上法庭，我父亲输了官司，房子被收了，父亲跳了黄浦江。我母亲带着我投奔沈伯雍，她跪在他面前，说："哥，求你了，给明远一口饭吃。"沈伯雍看了她很久，说："若兰，你起来。我养你们。"\n\n他养了我们。但他看不起我们。我在他家里住了十年，他从来没有正眼看过我。他给我学费，给我生活费，但他从来不叫我"明远"，他叫我"那个孩子"。他说："那个孩子，过来。"他说："那个孩子，别碰那个。"他说："那个孩子，你跟你爹一样没用。"\n\n我恨他。\n\n我偷了他的怀表。那块怀表是他父亲留给他的，金壳，瑞士机芯，值三百块大洋。我偷了它，不是为了钱——是为了报复。我把它藏在枕头底下，每天拿出来看，看着它就想——如果我把它卖了，他会不会心疼？如果我把表砸了，他会不会伤心？\n\n但我没有卖。我也没有砸。我舍不得——因为那是我唯一能伤到他的东西。\n\n案发那晚，我在后院抽烟。我听见他们在大厅里说话，我听见他上楼的脚步声，我听见李孝先进去了，我听见沈夫人进去了。我听见他们在争吵——李孝先的声音很大，他在喊："你吞了我的货！"沈伯雍说："我吞了你的货？你偷了我的渠道！"\n\n我听见他们吵了很久。然后李孝先摔门出来了。然后沈夫人端茶上去了。然后——\n\n枪响了。\n\n我跑进去。我看见所有人都冲上楼。我站在楼梯口，我看见管家撞门，我看见沈夫人尖叫，我看见他趴在桌子上。\n\n我不知道他是怎么死的。但我知道——我恨他。我每天都想杀他。但我没有动手。因为我只是一个十九岁的学生，我连杀鸡都不敢。我怎么可能杀人？\n\n但我偷了他的表。那块表现在在我口袋里。如果他死了，这块表就是证据——是我"杀他"的证据。但我不怕。因为我没有杀他。\n\n我只是恨他。恨到想让他死。\n\n但恨和杀是两回事。我恨他，但我不杀人。\n\n我不杀人。',
+    isMurderer:false,
+    npcStory:'💬 【赵明远】"我恨他。但我没有杀他。恨不是罪。"',
+    who:'我叫赵明远，十九岁，圣约翰大学历史系学生。沈伯雍是我舅舅，我母亲是他妹妹。十五年前，我父亲做生意欠了沈伯雍钱，被他告上法庭，输了官司，房子被收，父亲跳了黄浦江。母亲带着我投奔他，跪在他面前说"哥，求你了，给明远一口饭吃"。他看了很久，说"若兰，你起来。我养你们"。他养了我们十年，但他从来不叫我"明远"，他叫我"那个孩子"。他说"那个孩子，过来"，他说"那个孩子，你跟你爹一样没用"。我恨他。我偷了他的怀表，金壳，瑞士机芯，三百块大洋。我藏在枕头底下，每天拿出来看。我想过卖了它，想过砸了它。但我没有——因为那是我唯一能伤到他的东西。案发那晚，我在后院抽烟。然后枪响了。我站在楼梯口，看着他趴在桌子上。我没有哭。我只是想：你终于死了。但我没有杀他。我连杀鸡都不敢。',
+    action:'案发当晚，我吃完晚饭就去了后院——我习惯在那里抽烟，沈伯雍不知道。我坐在石阶上抽了三根烟。十点左右，我听见客厅里有人在说话，是李孝先的声音，他在说"你吞了我的货，三万大洋"，然后沈伯雍的声音"你偷了我的渠道"。他们吵了一刻钟左右，李孝先摔门出来了，脸色铁青。然后沈夫人端茶上二楼了。又过了大概半小时，我听见一声闷响。我以为是谁摔了东西。然后我听见沈夫人的尖叫。我跑进去，从后门冲进大厅，所有人都往二楼跑。我站在楼梯口，没有上去。我看见管家在撞门，撞了三下，门开了。我看见他趴在桌子上。我没有上去看。我转身走了。我走回后院，坐在石阶上，又点了一根烟。手在抖。那块表在我口袋里，沉甸甸的。我摸了一下，冰凉的金属。我在想——如果我没有偷那块表，如果我没有恨他，他会不会还活着？但我恨他。恨了十年。恨到想让他死。但恨和杀是两回事。我没有杀他。',
+    layer1:'【你是谁】\n我叫赵明远，十九岁，圣约翰大学学生……'}
+];
+
+var EVIDENCES = [
+    {id:'e1',icon:'🔫',name:'手枪弹壳',content:'书房地板发现一枚点三八弹壳，与李孝先大衣内袋手枪口径一致。'},
+    {id:'e2',icon:'📃',name:'伪造遗嘱',content:'沈夫人抽屉中发现，字迹为临摹，落款日期为案发前三天。'},
+    {id:'e3',icon:'🔑',name:'备用钥匙',content:'沈夫人手包中的书房钥匙，她声称"从未有过"。'},
+    {id:'e4',icon:'📓',name:'沈伯雍日记',content:'管家藏起，最后一页被撕掉，前页可见"凶手是……女"字样。'},
+    {id:'e5',icon:'💊',name:'安眠药',content:'苏医生皮包中，标签写着"救心丸"但内容物为安眠药。'},
+    {id:'e6',icon:'📷',name:'匿名信',content:'周画师收到，字迹与林记者的报道稿一致。'},
+    {id:'e7',icon:'👗',name:'旗袍碎片',content:'窗帘后发现的深蓝色旗袍碎片，与沈夫人旧旗袍吻合。'},
+    {id:'e8',icon:'🩸',name:'血渍喷射',content:'呈定向喷射状，符合从背后射击的弹道。'},
+    {id:'e9',icon:'⏰',name:'怀表',content:'赵明远口袋中的金怀表，表壳有擦伤。'},
+    {id:'e10',icon:'📰',name:'调查笔记',content:'林记者的笔记本，详细记录沈伯雍烟土交易网。'},
+    {id:'e11',icon:'🔪',name:'裁纸刀',content:'刀尖有微量血迹，为B型血（沈夫人血型）。'},
+    {id:'e12',icon:'🕯️',name:'烛台',content:'底座有指纹，比对为老关的指纹。'},
+    {id:'e13',icon:'🧾',name:'烟土账本',content:'李孝先账本，显示沈伯雍欠他三万二千大洋。'},
+    {id:'e14',icon:'📞',name:'电话线',content:'被剪断，切口平整，工具为花园剪刀。'},
+    {id:'e15',icon:'🧪',name:'氰化物',content:'苏医生包中，标签"安乐死用"。'},
+    {id:'e16',icon:'🖼️',name:'画像',content:'背面写"她杀了他"，字迹为周画师本人。'},
+    {id:'e17',icon:'👣',name:'泥脚印',content:'后窗外38码绣花鞋印，与沈夫人鞋码吻合。'},
+    {id:'e18',icon:'💌',name:'情书',content:'沈夫人写给周画师，落款案发前一周。'}
+];
+
+var KEYWORDS = ['遗孀','烟土','管家','画师','医生','记者','学生'];
+var KEYWORD_MAP = {'遗孀':'shen','烟土':'li','管家':'guan','画师':'hua','医生':'ji','记者':'ji_zhe','学生':'xue'};
+
+var NPC_STORIES = [
+    {scene:0,stories:['💬 【老关】"老爷那天晚上喝了三杯酒。他平时只喝一杯。"','💬 【沈夫人】"他死的时候，琴声停了。我听见了。"']},
+    {scene:1,stories:['💬 【林记者】"我看见了旗袍。但不是沈夫人穿的。"','💬 【苏医生】"他的心脏跳得很慢。慢得不正常。"']},
+    {scene:2,stories:['💬 【赵明远】"我偷了怀表。但我没偷他的命。"','💬 【沈夫人】"我恨了他七年。他死的时候，我才发现我爱他。"']}
+];
+
+var GLOBAL_TRUTH = {
+    title:'🕯️ 真相 · 夜雨公馆（完整版）',
+    body:'【真凶 · 沈夫人】\n沈夫人是本案真凶。她策划了两年，伪造遗嘱、配钥匙、买枪、布局不在场证明。案发当晚，她借口弹琴，从琴房暗道进入书房，从背后开枪杀死沈伯雍。\n\n【铁证链】\n• 备用钥匙（e3）——她手包中的钥匙\n• 旗袍碎片（e7）——窗帘后的碎片\n• 泥脚印（e17）——后窗外38码绣花鞋印\n• 情书（e18）——她写给周画师的情书\n\n【反转】\n沈夫人杀他，不是因为钱——是因为他杀了她真正爱的人。她嫁给他，是为了复仇。\n\n【结局】\n沈夫人被押送巡捕房。雨停了。公馆空了。'
+};
+
+// ============================================================
+// 游戏逻辑
+// ============================================================
+
+var state={myRoleId:null,friendIds:[],sceneIndex:0,keywordsUsed:[],unlockedLayers:{},unlockedEvidences:[],log:[],voteTarget:null,hasVoted:false,truthRevealed:false,npcStoryIndex:0,storyExpanded:{}};
+
+function $(id){return document.getElementById(id);}
+function getMyChar(){return CHARACTERS.find(function(c){return c.id===state.myRoleId;});}
+function isMyChar(id){return state.myRoleId===id;}
+function isFriend(id){return state.friendIds.indexOf(id)!==-1;}
+function isNPC(id){return !isMyChar(id)&&!isFriend(id);}
+function getNPCList(){return CHARACTERS.filter(function(c){return isNPC(c.id);});}
+function getUnlockedLayers(id){return state.unlockedLayers[id]||[];}
+
+function addLog(msg,type){if(!type)type='system';state.log.unshift({msg:msg,type:type,time:new Date().toLocaleTimeString()});renderLog();}
+function renderLog(){var el=$('logArea');if(!el)return;var html='';for(var i=0;i<state.log.length&&i<40;i++){var e=state.log[i];html+='<div class="log-entry '+e.type+'">['+e.time+'] '+e.msg+'</div>';}el.innerHTML=html;}
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalOverlay').classList.remove('hidden');}
+
+function renderCharSelection(){
+    var grid=$('characterGrid');if(!grid)return;
+    var html='';
+    for(var i=0;i<CHARACTERS.length;i++){
+        var c=CHARACTERS[i];
+        var sel=isMyChar(c.id)?'selected':'';
+        var lbl=isMyChar(c.id)?'⭐ 我的':isFriend(c.id)?'🤝 朋友':'NPC';
+        var bg=isMyChar(c.id)?'badge-me':isFriend(c.id)?'badge-friend':'badge-npc';
+        html+='<div class="char-card '+sel+'" data-id="'+c.id+'"><span class="avatar">'+c.emoji+'</span><span class="name">'+c.name+'</span><span class="sub">'+c.title+' · '+lbl+'</span><span class="badge '+bg+'">'+lbl+'</span></div>';
+    }
+    grid.innerHTML=html;
+    var cards=grid.querySelectorAll('.char-card[data-id]');
+    for(var i=0;i<cards.length;i++){cards[i].addEventListener('click',function(){var id=this.dataset.id;state.myRoleId=(state.myRoleId===id)?null:id;renderCharSelection();var btn=$('confirmMyRoleBtn');if(btn)btn.textContent=getMyChar()?'✓ 我的角色: '+getMyChar().name:'✓ 确认我的角色';});}
+}
+
+function renderKeywords(){
+    var pool=$('keywordPool');if(!pool)return;
+    var html='';
+    for(var i=0;i<KEYWORDS.length;i++){var k=KEYWORDS[i];var used=state.keywordsUsed.indexOf(k)!==-1;html+='<span class="keyword-tag '+(used?'used':'')+'" data-keyword="'+k+'">'+k+'</span>';}
+    pool.innerHTML=html;
+    var tags=pool.querySelectorAll('.keyword-tag:not(.used)');
+    for(var i=0;i<tags.length;i++){tags[i].addEventListener('click',function(){this.classList.toggle('active');});}
+}
+
+function renderTargets(){
+    var sel=$('targetSelector');if(!sel)return;
+    var targets=getNPCList();
+    var html='';
+    for(var i=0;i<targets.length;i++){var c=targets[i];var layers=getUnlockedLayers(c.id);html+='<button class="btn btn-sm btn-secondary target-btn" data-id="'+c.id+'">'+c.emoji+' '+c.name+' L'+layers.length+'/1</button>';}
+    if(targets.length===0)html='<div style="color:#5a5a5a;font-size:0.8rem;">无需盘问</div>';
+    sel.innerHTML=html;
+    var btns=sel.querySelectorAll('.target-btn');
+    if(btns.length>0)btns[0].classList.add('btn-gold');
+    for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){var btns2=this.parentNode.querySelectorAll('.target-btn');for(var k=0;k<btns2.length;k++)btns2[k].classList.remove('btn-gold');this.classList.add('btn-gold');});}
+}
+
+function renderEvidence(){
+    var grid=$('evidenceGrid');if(!grid)return;
+    var html='';
+    for(var i=0;i<EVIDENCES.length;i++){var e=EVIDENCES[i];var unlocked=state.unlockedEvidences.indexOf(e.id)!==-1;html+='<div class="evidence-item '+(unlocked?'unlocked':'locked')+'" data-id="'+e.id+'"><span class="ev-icon">'+e.icon+'</span><span class="ev-name">'+e.name+'</span><span class="ev-lock">'+(unlocked?'🔓':'🔒')+'</span><div class="ev-content">'+(unlocked?e.content:'🔒 点击解锁')+'</div></div>';}
+    grid.innerHTML=html;
+    var count=$('evidenceCount');if(count)count.textContent=state.unlockedEvidences.length+' / '+EVIDENCES.length;
+    var items=grid.querySelectorAll('.evidence-item.locked');
+    for(var i=0;i<items.length;i++){items[i].addEventListener('click',function(){var id=this.dataset.id;if(state.unlockedEvidences.indexOf(id)===-1){state.unlockedEvidences.push(id);var name='';for(var k=0;k<EVIDENCES.length;k++){if(EVIDENCES[k].id===id)name=EVIDENCES[k].name;}addLog('🔓 解锁证据：'+name,'player');renderEvidence();}});}
+}
+
+function renderVote(){
+    var grid=$('voteGrid');if(!grid)return;
+    var html='';
+    for(var i=0;i<CHARACTERS.length;i++){var c=CHARACTERS[i];var sel=state.voteTarget===c.id?'selected':'';html+='<div class="vote-card '+sel+'" data-id="'+c.id+'"><span class="v-avatar">'+c.emoji+'</span><span class="v-name">'+c.name+'</span><span class="v-title">'+(isMyChar(c.id)?'⭐ 我':isFriend(c.id)?'🤝 朋友':'NPC')+'</span></div>';}
+    grid.innerHTML=html;
+    var cards=grid.querySelectorAll('.vote-card');
+    for(var i=0;i<cards.length;i++){cards[i].addEventListener('click',function(){var id=this.dataset.id;state.voteTarget=state.voteTarget===id?null:id;renderVote();});}
+}
+
+function renderMySecret(){
+    var my=getMyChar();var el=$('mySecretContent');if(!my){el.innerHTML='<div class="story-placeholder">请先选择角色</div>';return;}
+    var isOpen=state.storyExpanded[my.id]||false;
+    var storyHtml=my.story.replace(/\n/g,'<br>');
+    el.innerHTML='<div style="margin-bottom:6px;font-size:0.7rem;color:#b6967e;">'+my.emoji+' '+my.name+' · '+my.title+(my.isMurderer?' ⚠️ 真凶':'')+'</div><div class="char-story-full">'+storyHtml+'</div>';
+    el.className='content'+(isOpen?' open':'');
+    $('playerNameDisplay').textContent='👤 '+my.name+' ✅';
+    $('stepCounter').textContent='证据 '+state.unlockedEvidences.length+' / '+EVIDENCES.length;
+    var hint=$('expandHint');if(hint)hint.textContent=isOpen?'▲ 点击收起全文':'▼ 点击展开全文（约4000字）';
+}
+
+function renderFriendList(){
+    var list=$('friendList');if(!list)return;
+    if(state.friendIds.length===0){list.innerHTML='<div style="grid-column:1/-1;text-align:center;color:#5a5a5a;padding:12px;">暂无朋友</div>';return;}
+    var html='';
+    for(var i=0;i<state.friendIds.length;i++){var c=CHARACTERS.find(function(x){return x.id===state.friendIds[i];});if(c)html+='<div class="char-card" style="cursor:default;border-color:#3a5a3a;"><span class="avatar">'+c.emoji+'</span><span class="name">'+c.name+'</span><span class="sub" style="color:#5a8a5a;">🤝 朋友</span></div>';}
+    list.innerHTML=html;
+}
+
+function updateUI(){
+    var scenes=['第一幕 · 雨夜','第二幕 · 暗流','第三幕 · 审判'];
+    var title=$('sceneTitle');if(title)title.textContent='🏮 夜雨公馆 · '+scenes[state.sceneIndex];
+    var phase=$('scenePhase');if(phase)phase.textContent='第'+(state.sceneIndex+1)+'幕';
+    var badge=$('phaseBadge');
+    if(badge)badge.textContent=state.truthRevealed?'🕯️ 真相已揭晓':state.hasVoted?'🗳️ 已投票':state.sceneIndex>=2?'🗳️ 投票阶段':'📌 搜证阶段';
+    var voteSec=$('voteSection');if(voteSec)voteSec.className='card'+(state.sceneIndex<2?' hidden':'');
+    var truthSec=$('truthSection');if(truthSec)truthSec.className='card'+(!state.hasVoted&&!state.truthRevealed?' hidden':'');
+    var btn=$('nextSceneBtn');if(btn)btn.textContent=state.sceneIndex>=2?'🔄 重演真相':'▶ 推进剧情';
+}
+
+function confirmMyRole(){
+    if(!state.myRoleId){alert('请先选择角色');return;}
+    if(!state.unlockedLayers[state.myRoleId])state.unlockedLayers[state.myRoleId]=[];
+    var layers=[1,2,3];for(var i=0;i<layers.length;i++){if(state.unlockedLayers[state.myRoleId].indexOf(layers[i])===-1)state.unlockedLayers[state.myRoleId].push(layers[i]);}
+    $('stepSelect').classList.add('hidden');$('gamePanel').classList.remove('hidden');
+    var my=getMyChar();if(my)state.storyExpanded[my.id]=true;
+    renderMySecret();renderFriendList();renderKeywords();renderTargets();renderVote();renderEvidence();updateUI();
+    addLog('🏮 你扮演 '+getMyChar().name+'，完整故事已解锁（约4000字）','player');
+    if(getMyChar().isMurderer)addLog('🔴 你是真凶！伪装到底！','player');
+}
+
+function handleAsk(){
+    var target=document.querySelector('.target-btn.btn-gold');
+    if(!target){alert('请选择NPC');return;}
+    var kw=document.querySelector('.keyword-tag.active:not(.used)');
+    if(!kw){alert('请选择关键词');return;}
+    var kwText=kw.dataset.keyword,targetId=target.dataset.id;
+    if(state.keywordsUsed.indexOf(kwText)!==-1){addLog('⚠️ 关键词已使用','system');return;}
+    var map=KEYWORD_MAP[kwText];
+    if(map!==targetId){addLog('❌ 关键词不匹配','system');return;}
+    var ch=CHARACTERS.find(function(c){return c.id===targetId;});if(!ch)return;
+    if(getUnlockedLayers(targetId).length>0){addLog('⚠️ 已解锁','system');return;}
+    if(!state.unlockedLayers[targetId])state.unlockedLayers[targetId]=[];
+    state.unlockedLayers[targetId].push(1);
+    state.keywordsUsed.push(kwText);
+    // 显示详细版 who 和 action（现在每个都200-300字）
+    var whoText=ch.who||'（完整故事已解锁）';
+    var actionText=ch.action||'（完整故事已解锁）';
+    showModal('📖 '+ch.name+' · 人物背景（预览）',
+        '<div style="background:#0d1a1a;padding:14px;border-radius:12px;margin-bottom:10px;border-left:3px solid #4a8a8a;">'+
+        '<div style="color:#5a9a9a;font-weight:600;margin-bottom:6px;">👤 你是谁</div>'+
+        '<div class="modal-preview-text">'+whoText+'</div></div>'+
+        '<div style="background:#1a0d0d;padding:14px;border-radius:12px;border-left:3px solid #8a4a4a;">'+
+        '<div style="color:#9a5a5a;font-weight:600;margin-bottom:6px;">🌙 昨夜行动</div>'+
+        '<div class="modal-preview-text">'+actionText+'</div></div>'+
+        '<div style="margin-top:12px;padding:10px;background:#0d080a;border-radius:10px;color:#b6967e;font-size:0.8rem;">'+
+        '💡 完整故事已解锁（约4000字），点击「我的完整故事」展开阅读全部内容。</div>'
+    );
+    addLog('📖 解锁 '+ch.name+' 人物背景','player');
+    renderKeywords();renderTargets();renderMySecret();updateUI();
+}
+
+function submitVote(){
+    if(!state.voteTarget){alert('请选择嫌疑人');return;}
+    if(state.hasVoted){alert('已投票');return;}
+    state.hasVoted=true;
+    var c=CHARACTERS.find(function(x){return x.id===state.voteTarget;});
+    addLog('🗳️ 投给 '+c.name,'player');
+    showModal('🗳️ 投票确认','<p>你投给了 <strong>'+c.emoji+' '+c.name+'</strong></p><p style="color:#b6967e;">点击「揭晓真相」查看完整真相。</p>');
+    var btn=$('submitVoteBtn');if(btn){btn.disabled=true;btn.textContent='✅ 已投票';}
+    updateUI();
+}
+
+function revealTruth(){
+    if(!state.hasVoted){alert('请先投票');return;}
+    if(state.truthRevealed)return;
+    state.truthRevealed=true;
+    var content=$('truthContent');
+    if(content)content.innerHTML='<div class="truth-section"><div class="truth-title">'+GLOBAL_TRUTH.title+'</div><div class="truth-body open">'+GLOBAL_TRUTH.body.replace(/\n/g,'<br>')+'</div></div>';
+    var btn=$('revealTruthBtn');if(btn){btn.disabled=true;btn.textContent='✅ 已揭晓';}
+    updateUI();addLog('🕯️ 真相已揭晓（完整版）','player');
+}
+
+function nextScene(){
+    if(state.sceneIndex<2){state.sceneIndex++;state.npcStoryIndex=0;addLog('📌 进入 '+['第二幕·暗流','第三幕·审判'][state.sceneIndex-1],'system');updateUI();}
+    else showModal('🏮 结局','<p style="color:#f7d9c0;">沈夫人被押送巡捕房。雨停了。公馆空了。</p><p style="color:#b6967e;font-size:0.85rem;margin-top:12px;">📖 完整剧本共约32000字。感谢体验。</p>');
+}
+
+function resetGame(){location.reload();}
+
+document.addEventListener('DOMContentLoaded',function(){
+    renderCharSelection();renderKeywords();renderTargets();renderVote();renderEvidence();updateUI();
+    $('confirmMyRoleBtn').addEventListener('click',confirmMyRole);
+    $('resetSelectionBtn').addEventListener('click',function(){state.myRoleId=null;renderCharSelection();});
+    $('markFriendBtn').addEventListener('click',function(){
+        var opts=CHARACTERS.filter(function(c){return c.id!==state.myRoleId;});
+        var html='';for(var i=0;i<opts.length;i++){var c=opts[i];html+='<button class="btn '+(isFriend(c.id)?'btn-green':'btn-secondary')+' btn-sm friend-toggle" data-id="'+c.id+'">'+c.emoji+' '+c.name+(isFriend(c.id)?' ✅':'')+'</button>';}
+        showModal('🤝 标记朋友',html);
+        setTimeout(function(){var btns=document.querySelectorAll('.friend-toggle');for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){var id=this.dataset.id;var idx=state.friendIds.indexOf(id);if(idx>-1)state.friendIds.splice(idx,1);else state.friendIds.push(id);renderFriendList();renderMySecret();renderTargets();renderVote();$('modalOverlay').classList.add('hidden');});}},100);
+    });
+    $('askBtn').addEventListener('click',handleAsk);
+    $('nextSceneBtn').addEventListener('click',nextScene);
+    $('evidenceBtn').addEventListener('click',function(){var html='';for(var i=0;i<EVIDENCES.length;i++){var e=EVIDENCES[i];var unlocked=state.unlockedEvidences.indexOf(e.id)!==-1;html+='<div style="padding:6px;border-bottom:1px solid #2a1e1a;">'+e.icon+' '+e.name+' '+(unlocked?'🔓':'🔒')+'<br><span style="color:#b6967e;font-size:0.8rem;">'+(unlocked?e.content:'🔒 未解锁')+'</span></div>';}showModal('📜 搜证',html);});
+    $('shareBtn').addEventListener('click',function(){showModal('💬 分享指引','<p>✅ 分享已解锁信息<br>✅ 可以编造/伪装<br>❌ 不能说「我不能说」</p><p>我的角色：'+(getMyChar()?getMyChar().name:'无')+'</p><p>证据：'+state.unlockedEvidences.length+'/'+EVIDENCES.length+'</p>');});
+    $('npcStoryBtn').addEventListener('click',function(){
+        var stories=null;for(var i=0;i<NPC_STORIES.length;i++){if(NPC_STORIES[i].scene===state.sceneIndex)stories=NPC_STORIES[i];}
+        if(!stories||state.npcStoryIndex>=stories.stories.length){addLog('💬 本幕故事已讲完','system');return;}
+        var story=stories.stories[state.npcStoryIndex++];var parts=story.split('】');var speaker=parts[0].replace('💬 【','')+'】';var content=parts[1]||'';var el=$('npcSpeechContainer');el.innerHTML='<div class="npc-speech fade-in"><div class="speaker">'+speaker+'</div><div>'+content+'</div></div>';addLog('📖 '+story,'system',true);
+    });
+    $('voteBtn').addEventListener('click',function(){$('voteSection').scrollIntoView({behavior:'smooth'});});
+    $('submitVoteBtn').addEventListener('click',submitVote);
+    $('revealTruthBtn').addEventListener('click',revealTruth);
+    $('clearLogBtn').addEventListener('click',function(){state.log=[];renderLog();});
+    $('modalCloseBtn').addEventListener('click',function(){$('modalOverlay').classList.add('hidden');});
+    $('modalOverlay').addEventListener('click',function(e){if(e.target===this)this.classList.add('hidden');});
+    $('mySecretToggle').addEventListener('click',function(){var my=getMyChar();if(my){state.storyExpanded[my.id]=!state.storyExpanded[my.id];renderMySecret();updateUI();}});
+    addLog('🏮 欢迎来到《夜雨公馆》完整剧本（约32000字）','system');
+    addLog('📖 每个角色故事约4000字，点击「我的完整故事」展开阅读','system');
+});
+</script>
+</body>
+</html>
